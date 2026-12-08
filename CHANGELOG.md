@@ -499,3 +499,13 @@ fix: Add missing filename configuration for web platform
 ### 수정
 
 - README: 예제가 존재하지 않는 `TextMessageElement` 를 써서 컴파일되지 않던 문제를 고쳤습니다. Quick start 는 이제 입력창까지 동작하는 채팅을 만듭니다. Requirements 를 Flutter 3.47 / Dart 3.13 으로 바로잡았습니다.
+
+## 2.4.1
+
+### Changed
+
+- Documentation only: the README and the pub.dev page now show screenshots and a demo GIF of the chat, and the package description says what the package does.
+
+### 변경
+
+- 문서만 바뀌었습니다: README 와 pub.dev 페이지에 채팅 화면 스크린샷과 데모 GIF 를 추가하고, 패키지 설명을 구체적으로 바꿨습니다.

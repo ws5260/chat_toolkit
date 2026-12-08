@@ -1,6 +1,6 @@
 name: chat_toolkit
 description: "Drop-in chat UI for Flutter: grouped bubbles, a built-in input field, async sending with retry, long-press menus, in-chat search and fast scrolling through long histories."
-version: 2.4.0
+version: 2.4.1
 repository: https://github.com/ws5260/chat_toolkit
 issue_tracker: https://github.com/ws5260/chat_toolkit/issues
 topics:
