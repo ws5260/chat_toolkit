@@ -209,25 +209,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get step1Title => 'Install the package';
 
   @override
-  String get step2Title => 'Define how message content is drawn';
+  String get step2Title => 'Add the chat and an input field';
 
   @override
   String get step2Desc =>
-      'Describe what goes inside a bubble, such as text or images, as a MessageElement.';
+      'ChatInputField and TextMessageElement are built in, so this is already a working chat.';
 
   @override
-  String get step3Title => 'Add the chat';
+  String get step3Title => 'Send messages to your server';
 
   @override
   String get step3Desc =>
-      'Put messages from the server in with setMessages, and older ones loaded on scroll with appendMessages.';
+      'Returning null marks the message as failed; long-press it to send again.';
 
   @override
-  String get step4Title => 'Send messages';
+  String get step4Title => 'Load history and add your own content';
 
   @override
   String get step4Desc =>
-      'Returning null marks the message as failed; long-press it to send again.';
+      'Put messages from the server in with setMessages, and older ones loaded on scroll with appendMessages. For images or files, extend MessageElement.';
 
   @override
   String get gsCtaTitle => 'Want to try the options?';

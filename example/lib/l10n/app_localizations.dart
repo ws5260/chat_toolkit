@@ -471,37 +471,37 @@ abstract class AppLocalizations {
   /// No description provided for @step2Title.
   ///
   /// In en, this message translates to:
-  /// **'Define how message content is drawn'**
+  /// **'Add the chat and an input field'**
   String get step2Title;
 
   /// No description provided for @step2Desc.
   ///
   /// In en, this message translates to:
-  /// **'Describe what goes inside a bubble, such as text or images, as a MessageElement.'**
+  /// **'ChatInputField and TextMessageElement are built in, so this is already a working chat.'**
   String get step2Desc;
 
   /// No description provided for @step3Title.
   ///
   /// In en, this message translates to:
-  /// **'Add the chat'**
+  /// **'Send messages to your server'**
   String get step3Title;
 
   /// No description provided for @step3Desc.
   ///
   /// In en, this message translates to:
-  /// **'Put messages from the server in with setMessages, and older ones loaded on scroll with appendMessages.'**
+  /// **'Returning null marks the message as failed; long-press it to send again.'**
   String get step3Desc;
 
   /// No description provided for @step4Title.
   ///
   /// In en, this message translates to:
-  /// **'Send messages'**
+  /// **'Load history and add your own content'**
   String get step4Title;
 
   /// No description provided for @step4Desc.
   ///
   /// In en, this message translates to:
-  /// **'Returning null marks the message as failed; long-press it to send again.'**
+  /// **'Put messages from the server in with setMessages, and older ones loaded on scroll with appendMessages. For images or files, extend MessageElement.'**
   String get step4Desc;
 
   /// No description provided for @gsCtaTitle.

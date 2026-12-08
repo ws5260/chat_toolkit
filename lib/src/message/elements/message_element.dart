@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// A piece of content inside a [Message], such as text, an image or a file.
 ///
-/// The toolkit has no built-in content types: extend this class for each
-/// type your chat supports, and put instances in [Message.elements]. A
+/// Use [TextMessageElement] for text, and extend this class for each other
+/// type your chat supports; put instances in [Message.elements]. A
 /// message's elements are rendered in order inside one bubble, which is
 /// wrapped by [BubbleConfiguration.senderBubbleBuilder] or
 /// [BubbleConfiguration.receiverBubbleBuilder] and limited to
@@ -14,17 +14,6 @@ import 'package:material_ui/material_ui.dart';
 /// pass it to [ChatController.addMessage].
 ///
 /// ```dart
-/// class TextElement extends MessageElement {
-///   const TextElement(this.text);
-///   final String text;
-///
-///   @override
-///   Widget toWidget(BuildContext context) => Text(text);
-///
-///   @override
-///   TextElement copyWith() => TextElement(text);
-/// }
-///
 /// class ImageElement extends MessageElement {
 ///   const ImageElement({required this.url, this.caption});
 ///   final String url;
@@ -50,7 +39,7 @@ import 'package:material_ui/material_ui.dart';
 /// final message = SenderMessage(
 ///   name: 'Me',
 ///   timestamp: DateTime.now().toIso8601String(),
-///   elements: [const ImageElement(url: imageUrl), const TextElement('Look!')],
+///   elements: [const ImageElement(url: imageUrl), const TextMessageElement('Look!')],
 /// );
 /// ```
 abstract class MessageElement {
@@ -74,10 +63,10 @@ abstract class MessageElement {
   /// "Photo" for an image. Defaults to `null`.
   ///
   /// ```dart
-  /// class TextElement extends MessageElement {
+  /// class ImageElement extends MessageElement {
   ///   // ...
   ///   @override
-  ///   String get previewText => text;
+  ///   String get previewText => 'Photo';
   /// }
   /// ```
   String? get previewText => null;

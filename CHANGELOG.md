@@ -479,3 +479,23 @@ fix: Add missing filename configuration for web platform
 
 - `newReceiveMessageNotificationBuilder` 를 `Chat` 이 처음 만들어진 뒤에 설정해도 (예: 설정으로 켰을 때) 새 메시지 알림이 동작합니다. 이전에는 처음부터 설정한 경우에만 동작했습니다.
 - `Chat` 이 dispose 된 뒤에는 `ChatController.newReceiveMessageStream` 을 더 이상 구독하지 않습니다.
+
+## 2.4.0
+
+### Added
+
+- `TextMessageElement`: a built-in text element, so a text chat needs no `MessageElement` of your own. Its `style` is merged over `TextMessageElement.defaultStyle`, and `previewText` returns the text.
+- `ChatInputField`: a ready-made input (text field and send button) to return from `Chat.customInputField`. `onSend` receives the trimmed text; blank text is not sent, and the field is cleared and keeps focus.
+
+### Fixed
+
+- README: the examples used a `TextMessageElement` that did not exist and did not compile; the Quick start now builds a working chat with an input field. The Requirements section now states Flutter 3.47 / Dart 3.13.
+
+### 추가
+
+- `TextMessageElement`: 기본 제공 텍스트 요소입니다. 텍스트 채팅에는 직접 `MessageElement` 를 만들 필요가 없습니다. `style` 은 `TextMessageElement.defaultStyle` 위에 합쳐지고, `previewText` 는 텍스트를 반환합니다.
+- `ChatInputField`: `Chat.customInputField` 에서 반환하는 기본 입력창 (텍스트 필드와 전송 버튼). `onSend` 는 앞뒤 공백을 뺀 텍스트를 받고, 빈 텍스트는 보내지 않으며, 보낸 뒤 입력창을 비우고 포커스를 유지합니다.
+
+### 수정
+
+- README: 예제가 존재하지 않는 `TextMessageElement` 를 써서 컴파일되지 않던 문제를 고쳤습니다. Quick start 는 이제 입력창까지 동작하는 채팅을 만듭니다. Requirements 를 Flutter 3.47 / Dart 3.13 으로 바로잡았습니다.

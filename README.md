@@ -38,8 +38,8 @@ Try every option in the [live demo](https://ws5260.github.io/chat_toolkit/): cha
 
 | Area | What you get |
 | --- | --- |
-| **UI** | Chat widget with message list, input field, profiles, timestamps, read-only mode |
-| **Messages** | Sender/receiver messages, extensible message elements, loading / failed / success states |
+| **UI** | Chat widget with message list, built-in text input (`ChatInputField`) and text messages (`TextMessageElement`), profiles, timestamps, read-only mode |
+| **Messages** | Sender/receiver messages, custom content (images, files, ...) via `MessageElement`, loading / failed / success states |
 | **Sending** | Async dispatch with result stream, retry for failed messages, blocked-message handling |
 | **Context menu** | Long press menu on bubbles, configured separately for sender and receiver |
 | **Grouping & sorting** | Automatic message grouping (customizable), tie-breaker sorting for identical timestamps |
@@ -47,20 +47,19 @@ Try every option in the [live demo](https://ws5260.github.io/chat_toolkit/): cha
 
 ## Installation
 
-```yaml
-dependencies:
-  chat_toolkit: ^latest_version
+```bash
+flutter pub add chat_toolkit
 ```
 
-```bash
-flutter pub get
-```
+Requires Flutter 3.47 or later (see [Requirements](#requirements)).
 
 ## Quick start
 
+A complete chat screen. Type a message and press Enter or the send button:
+
 ```dart
-import 'package:flutter/material.dart';
 import 'package:chat_toolkit/chat_toolkit.dart';
+import 'package:flutter/material.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -73,12 +72,14 @@ class _ChatScreenState extends State<ChatScreen> {
   final chatController = ChatController();
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Chat')),
-      body: Chat(
-        chatController: chatController,
-        configuration: ChatConfiguration(),
+  void initState() {
+    super.initState();
+    chatController.addMessage(
+      ReceiverMessage(
+        id: 'welcome',
+        name: 'Bot',
+        timestamp: DateTime.now().toIso8601String(),
+        elements: const [TextMessageElement('Hi! Say something.')],
       ),
     );
   }
@@ -88,8 +89,31 @@ class _ChatScreenState extends State<ChatScreen> {
     chatController.dispose();
     super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Chat')),
+      body: Chat(
+        chatController: chatController,
+        customInputField: (context, controller) => ChatInputField(
+          onSend: (text) => controller.addMessage(
+            SenderMessage(
+              name: 'Me',
+              timestamp: DateTime.now().toIso8601String(),
+              elements: [TextMessageElement(text)],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 ```
+
+- `TextMessageElement` is the built-in text content. For images, files and other content, write your own [`MessageElement`](#custom-message-elements).
+- `ChatInputField` is a ready-made input. Pass your own widget to `customInputField` for a different look.
+- To send to a server, show a loading state and retry on failure, use [`dispatchMessage`](#send-asynchronously) instead of `addMessage`.
 
 ## Usage
 
@@ -100,7 +124,7 @@ chatController.addMessage(
   SenderMessage(
     name: 'You',
     timestamp: DateTime.now().toIso8601String(),
-    elements: [TextMessageElement(text: 'Hello!')],
+    elements: [TextMessageElement('Hello!')],
   ),
 );
 ```
@@ -112,7 +136,7 @@ chatController.addMessage(
 SenderMessage(
   name: 'User Name',
   timestamp: DateTime.now().toIso8601String(),
-  elements: [TextMessageElement(text: 'Hello world!')],
+  elements: [TextMessageElement('Hello world!')],
 );
 
 // Incoming
@@ -120,20 +144,27 @@ ReceiverMessage(
   id: 'unique_id',
   name: 'Other User',
   timestamp: DateTime.now().toIso8601String(),
-  elements: [TextMessageElement(text: 'Hi there!')],
+  elements: [TextMessageElement('Hi there!')],
 );
 ```
 
 ### Send asynchronously
 
 ```dart
-final result = await chatController.dispatchMessage(
-  message,
-  onDispatch: (message) async {
-    final response = await yourApiCall(message);
-    return response; // processed message, or null if it failed
-  },
-);
+ChatInputField(
+  onSend: (text) => chatController.dispatchMessage(
+    SenderMessage(
+      name: 'Me',
+      timestamp: DateTime.now().toIso8601String(),
+      elements: [TextMessageElement(text)],
+    ),
+    onDispatch: (message) async {
+      final ok = await yourApiCall(message);
+      // The message to show (copyWith(isLoading: false) on success), or null if it failed.
+      return ok ? message.copyWith(isLoading: false) : null;
+    },
+  ),
+)
 ```
 
 While sending, the bubble shows a loading state. On failure it shows retry / delete buttons.
@@ -302,6 +333,8 @@ BubbleMenuConfiguration(
 
 ### Custom message elements
 
+Text is built in (`TextMessageElement`). For other content, extend `MessageElement`:
+
 ```dart
 class ImageElement extends MessageElement {
   final String url;
@@ -348,6 +381,23 @@ final controller = ChatController(
 | `onScrollToTop` | Called when the user scrolls to the oldest message, e.g. to load older ones |
 | `onDeleteFailedMessage` | Called when the delete button of a failed message is tapped |
 
+### ChatInputField
+
+| Option | Description |
+| --- | --- |
+| `onSend` | Called with the trimmed text; the field is cleared and keeps focus |
+| `hintText` / `sendTooltip` / `sendIcon` | Texts and icon (defaults: "Message", "Send", send icon) |
+| `decoration` / `style` | Text field decoration and text style |
+| `controller` / `focusNode` | Your own text controller and focus node (optional) |
+| `enabled` / `maxLines` / `padding` | Input state, lines before scrolling (default 1), outer padding |
+
+### TextMessageElement
+
+| Option | Description |
+| --- | --- |
+| `text` | The text shown in the bubble (positional) |
+| `style` | Merged over `TextMessageElement.defaultStyle` (16 px, dark gray) |
+
 ### ChatConfiguration
 
 | Option | Description |
@@ -381,10 +431,10 @@ final controller = ChatController(
 
 ## Requirements
 
-- Flutter SDK >= 3.24.0
-- Dart SDK ^3.12.0
+- Flutter SDK >= 3.47.0
+- Dart SDK ^3.13.0
 
-Dependencies: `gap`, `intl`, `super_sliver_list`, `uuid`.
+Dependencies: `gap`, `intl`, `material_ui`, `super_sliver_list`, `uuid`.
 
 ## Contributing
 

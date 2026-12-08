@@ -66,12 +66,12 @@ import 'size_detected_widget.dart';
 ///         onScrollToTop: () async {
 ///           controller.appendMessages(await api.fetchOlder());
 ///         },
-///         customInputField: (context, controller) => MyInputField(
+///         customInputField: (context, controller) => ChatInputField(
 ///           onSend: (text) => controller.dispatchMessage(
 ///             SenderMessage(
 ///               name: 'Me',
 ///               timestamp: DateTime.now().toIso8601String(),
-///               elements: [TextElement(text)],
+///               elements: [TextMessageElement(text)],
 ///             ),
 ///             onDispatch: api.send,
 ///           ),

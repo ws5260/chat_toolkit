@@ -205,23 +205,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get step1Title => '패키지를 설치해요';
 
   @override
-  String get step2Title => '메시지 내용을 그릴 요소를 만들어요';
+  String get step2Title => '채팅 화면과 입력창을 붙여요';
 
   @override
-  String get step2Desc => '텍스트, 이미지 등 말풍선 안에 들어갈 내용을 MessageElement 로 정의해요.';
+  String get step2Desc =>
+      'ChatInputField 와 TextMessageElement 가 기본 제공되어, 이것만으로 동작하는 채팅이 돼요.';
 
   @override
-  String get step3Title => '채팅 화면을 붙여요';
+  String get step3Title => '서버로 메시지를 보내요';
 
   @override
-  String get step3Desc =>
-      '서버에서 받은 메시지는 setMessages, 위로 스크롤해서 받은 이전 메시지는 appendMessages 로 넣어요.';
+  String get step3Desc => 'null 을 돌려주면 실패로 표시되고, 길게 눌러 다시 보낼 수 있어요.';
 
   @override
-  String get step4Title => '메시지를 보내요';
+  String get step4Title => '이전 대화를 불러오고 내용을 직접 만들어요';
 
   @override
-  String get step4Desc => 'null 을 돌려주면 실패로 표시되고, 길게 눌러 다시 보낼 수 있어요.';
+  String get step4Desc =>
+      '서버에서 받은 메시지는 setMessages, 위로 스크롤해서 받은 이전 메시지는 appendMessages 로 넣어요. 이미지나 파일은 MessageElement 를 상속해 만들어요.';
 
   @override
   String get gsCtaTitle => '옵션을 직접 바꿔 보고 싶다면';

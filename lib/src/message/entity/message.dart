@@ -125,7 +125,7 @@ abstract class Message {
   ///
   /// ```dart
   /// controller.addMessage(
-  ///   message.copyWith(elements: [TextElement('edited text')]),
+  ///   message.copyWith(elements: [TextMessageElement('edited text')]),
   /// );
   /// ```
   Message copyWith({
@@ -155,7 +155,7 @@ abstract class Message {
 ///   id: dto.id,
 ///   name: dto.author,
 ///   timestamp: dto.sentAt, // e.g. '2026-01-31T09:30:00Z'
-///   elements: [TextElement(dto.text)],
+///   elements: [TextMessageElement(dto.text)],
 ///   isRead: dto.isRead,
 /// );
 /// controller.addMessage(message);
@@ -217,7 +217,7 @@ class ReceiverMessage extends Message {
 ///   SenderMessage(
 ///     name: 'Me',
 ///     timestamp: DateTime.now().toIso8601String(),
-///     elements: [TextElement(text)],
+///     elements: [TextMessageElement(text)],
 ///   ),
 ///   onDispatch: sendToServer,
 /// );

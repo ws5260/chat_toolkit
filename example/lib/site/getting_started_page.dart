@@ -36,32 +36,36 @@ class GettingStartedPage extends StatelessWidget {
                 number: 2,
                 title: l.step2Title,
                 description: l.step2Desc,
-                code: '''class TextElement extends MessageElement {
-  const TextElement(this.text);
-  final String text;
+                code: '''final chatController = ChatController();
 
-  @override
-  Widget toWidget(BuildContext context) => Text(text);
-
-  @override
-  TextElement copyWith() => TextElement(text);
-}''',
+Chat(
+  chatController: chatController,
+  customInputField: (context, controller) => ChatInputField(
+    onSend: (text) => controller.addMessage(
+      SenderMessage(
+        name: 'Me',
+        timestamp: DateTime.now().toIso8601String(),
+        elements: [TextMessageElement(text)],
+      ),
+    ),
+  ),
+)''',
               ),
               _Step(
                 number: 3,
                 title: l.step3Title,
                 description: l.step3Desc,
-                code: '''final chatController = ChatController();
-
-Chat(
-  chatController: chatController,
-  onScrollToTop: () async {
-    final older = await api.fetchOlder();
-    chatController.appendMessages(older);
-  },
-  configuration: const ChatConfiguration(
-    messagesStartAtTop: true,
-    messageAppearAnimationDuration: Duration(milliseconds: 250),
+                code: '''ChatInputField(
+  onSend: (text) => chatController.dispatchMessage(
+    SenderMessage(
+      name: 'Me',
+      timestamp: DateTime.now().toIso8601String(),
+      elements: [TextMessageElement(text)],
+    ),
+    onDispatch: (message) async {
+      final ok = await api.send(message);
+      return ok ? message.copyWith(isLoading: false) : null;
+    },
   ),
 )''',
               ),
@@ -69,17 +73,25 @@ Chat(
                 number: 4,
                 title: l.step4Title,
                 description: l.step4Desc,
-                code: '''chatController.dispatchMessage(
-  SenderMessage(
-    name: 'Me',
-    timestamp: DateTime.now().toIso8601String(),
-    elements: [TextElement(text)],
-  ),
-  onDispatch: (message) async {
-    final ok = await api.send(message);
-    return ok ? message.copyWith(isLoading: false) : null;
+                code: '''chatController.setMessages(await api.fetchLatest());
+
+Chat(
+  chatController: chatController,
+  onScrollToTop: () async {
+    chatController.appendMessages(await api.fetchOlder());
   },
-);''',
+)
+
+class ImageElement extends MessageElement {
+  const ImageElement(this.url);
+  final String url;
+
+  @override
+  Widget toWidget(BuildContext context) => Image.network(url);
+
+  @override
+  ImageElement copyWith() => ImageElement(url);
+}''',
               ),
               const SizedBox(height: 8),
               SiteCard(

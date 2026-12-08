@@ -204,7 +204,7 @@ class MessageDispatchResult {
 ///   SenderMessage(
 ///     name: 'Me',
 ///     timestamp: DateTime.now().toIso8601String(),
-///     elements: [TextElement(text)],
+///     elements: [TextMessageElement(text)],
 ///   ),
 ///   onDispatch: (message) async {
 ///     final stored = await api.send(message); // null on failure
@@ -402,8 +402,8 @@ class ChatController extends ScrollController {
   /// controller.setMessages([
   ///   for (final dto in page)
   ///     dto.isMine
-  ///         ? SenderMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextElement(dto.text)])
-  ///         : ReceiverMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextElement(dto.text)]),
+  ///         ? SenderMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextMessageElement(dto.text)])
+  ///         : ReceiverMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextMessageElement(dto.text)]),
   /// ]);
   /// ```
   void setMessages(List<Message> messages) {
@@ -806,7 +806,7 @@ class ChatController extends ScrollController {
   /// ```dart
   /// socket.onMessage((dto) {
   ///   controller.addMessage(
-  ///     ReceiverMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextElement(dto.text)]),
+  ///     ReceiverMessage(id: dto.id, name: dto.author, timestamp: dto.sentAt, elements: [TextMessageElement(dto.text)]),
   ///   );
   /// });
   /// ```
@@ -915,7 +915,7 @@ class ChatController extends ScrollController {
   ///   SenderMessage(
   ///     name: 'Me',
   ///     timestamp: DateTime.now().toIso8601String(),
-  ///     elements: [TextElement(text)],
+  ///     elements: [TextMessageElement(text)],
   ///   ),
   ///   onDispatch: (message) async {
   ///     final response = await api.send(message);

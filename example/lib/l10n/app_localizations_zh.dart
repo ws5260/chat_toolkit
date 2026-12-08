@@ -203,23 +203,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get step1Title => '安装包';
 
   @override
-  String get step2Title => '定义消息内容的绘制方式';
+  String get step2Title => '添加聊天界面和输入框';
 
   @override
-  String get step2Desc => '将气泡内的内容（如文本或图片）定义为 MessageElement。';
+  String get step2Desc =>
+      'ChatInputField 和 TextMessageElement 是内置的，这样就已经是一个可用的聊天了。';
 
   @override
-  String get step3Title => '添加聊天界面';
+  String get step3Title => '将消息发送到服务器';
 
   @override
-  String get step3Desc =>
-      '使用 setMessages 放入服务器消息，滚动时使用 appendMessages 加载更早的消息。';
+  String get step3Desc => '返回 null 会将消息标记为失败，长按即可重新发送。';
 
   @override
-  String get step4Title => '发送消息';
+  String get step4Title => '加载历史消息并添加自定义内容';
 
   @override
-  String get step4Desc => '返回 null 会将消息标记为失败，长按即可重新发送。';
+  String get step4Desc =>
+      '使用 setMessages 放入服务器消息，滚动时使用 appendMessages 加载更早的消息。图片或文件可通过继承 MessageElement 实现。';
 
   @override
   String get gsCtaTitle => '想试试这些选项吗？';

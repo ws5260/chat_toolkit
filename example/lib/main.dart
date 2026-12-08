@@ -57,37 +57,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// Minimal text message element implementation
-class TextMessageElement extends MessageElement {
-  final String text;
-  final TextStyle? style;
-
-  const TextMessageElement(this.text, {this.style});
-
-  @override
-  String get previewText => text;
-
-  @override
-  Widget toWidget(BuildContext context) {
-    return Text(
-      text,
-      style: style ??
-          const TextStyle(
-            fontSize: 16,
-            color: Colors.black87,
-          ),
-    );
-  }
-
-  @override
-  MessageElement copyWith({String? text, TextStyle? style}) {
-    return TextMessageElement(
-      text ?? this.text,
-      style: style ?? this.style,
-    );
-  }
-}
-
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
 

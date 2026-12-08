@@ -206,23 +206,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get step1Title => 'パッケージをインストールする';
 
   @override
-  String get step2Title => 'メッセージの内容の描画方法を定義する';
+  String get step2Title => 'チャットと入力欄を追加する';
 
   @override
-  String get step2Desc => 'テキストや画像など吹き出しに入る内容を MessageElement として定義します。';
+  String get step2Desc =>
+      'ChatInputField と TextMessageElement が組み込まれているので、これだけで動くチャットになります。';
 
   @override
-  String get step3Title => 'チャットを追加する';
+  String get step3Title => 'サーバーにメッセージを送信する';
 
   @override
-  String get step3Desc =>
-      'サーバーからのメッセージは setMessages で、スクロールして読み込む過去のメッセージは appendMessages で追加します。';
+  String get step3Desc => 'null を返すと送信失敗として表示され、長押しで再送信できます。';
 
   @override
-  String get step4Title => 'メッセージを送信する';
+  String get step4Title => '過去のメッセージを読み込み、独自の内容を追加する';
 
   @override
-  String get step4Desc => 'null を返すと送信失敗として表示され、長押しで再送信できます。';
+  String get step4Desc =>
+      'サーバーからのメッセージは setMessages で、スクロールして読み込む過去のメッセージは appendMessages で追加します。画像やファイルは MessageElement を継承して作ります。';
 
   @override
   String get gsCtaTitle => 'オプションを試してみますか？';
