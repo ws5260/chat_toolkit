@@ -21,13 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/demo.gif" alt="Typing and sending a message, then a reply arriving" width="240">
-  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/conversation.png" alt="Grouped bubbles, avatars, timestamps and date separators" width="240">
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/send_states.png" alt="A message being sent and a failed message with retry and delete buttons" width="240">
-  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/context_menu.png" alt="Long-press menu on a bubble" width="240">
-  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/search.png" alt="In-chat search with a highlighted match" width="240">
+  <img src="https://raw.githubusercontent.com/ws5260/chat_toolkit/master/doc/screenshots/demo.gif" alt="Feature tour: sending, a reply arriving, retrying a failed message, the long-press menu and in-chat search" width="300">
 </p>
 
 A customizable chat widget toolkit for Flutter. It gives you a ready-to-use chat UI with message grouping, async sending with retry, and an optimized scrolling list.
