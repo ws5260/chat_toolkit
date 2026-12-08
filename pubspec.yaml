@@ -1,6 +1,6 @@
 name: chat_toolkit
 description: "Drop-in chat UI for Flutter: grouped bubbles, a built-in input field, async sending with retry, long-press menus, in-chat search and fast scrolling through long histories."
-version: 2.4.1
+version: 2.4.2
 repository: https://github.com/ws5260/chat_toolkit
 issue_tracker: https://github.com/ws5260/chat_toolkit/issues
 topics:
@@ -10,10 +10,10 @@ topics:
   - messaging
   - flutter
 screenshots:
+  - description: "Feature tour: sending, a reply arriving, retrying a failed message, the long-press menu and in-chat search."
+    path: doc/screenshots/demo.gif
   - description: A conversation with grouped bubbles, avatars, timestamps and date separators.
     path: doc/screenshots/conversation.png
-  - description: Typing and sending a message, then a reply arriving with an entrance animation.
-    path: doc/screenshots/demo.gif
   - description: A message being sent, and a failed message with retry and delete buttons.
     path: doc/screenshots/send_states.png
   - description: The long-press menu on a bubble.

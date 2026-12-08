@@ -509,3 +509,13 @@ fix: Add missing filename configuration for web platform
 ### 변경
 
 - 문서만 바뀌었습니다: README 와 pub.dev 페이지에 채팅 화면 스크린샷과 데모 GIF 를 추가하고, 패키지 설명을 구체적으로 바꿨습니다.
+
+## 2.4.2
+
+### Changed
+
+- Documentation only: the README shows one demo GIF that tours the features (sending, a reply arriving, retrying a failed message, the long-press menu and in-chat search) instead of five images. The GIF is also first on the pub.dev page.
+
+### 변경
+
+- 문서만 바뀌었습니다: README 에 이미지 5장 대신, 전송·답장 도착·실패 메시지 재전송·길게 누르기 메뉴·채팅 내 검색을 차례로 보여주는 데모 GIF 하나를 넣었습니다. pub.dev 페이지에서도 이 GIF 가 맨 앞에 나옵니다.
